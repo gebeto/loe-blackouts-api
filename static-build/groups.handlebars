@@ -86,7 +86,7 @@
     (async () => {
       const cells = document.querySelectorAll(".schedule[data-group]");
       try {
-        const response = await fetch("./schedule.json", { cache: "no-cache" });
+        const response = await fetch("./schedule.json?v=" + Date.now());
         const schedule = await response.json();
         const dates = [schedule.today[0], schedule.tomorrow[0]]
           .filter(Boolean)
